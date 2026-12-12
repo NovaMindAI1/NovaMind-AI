@@ -3,14 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaMind AI — Answers &amp; Images</title>
-
-  <!-- Google Fonts: Inter & Space Grotesk -->
+  <title>NovaMind AI — Neon Blue AI Assistant & Image Studio</title>
+  <!-- Load Inter font and Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS via CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,881 +15,833 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-          }
-        }
-      }
+          },
+        },
+      },
     };
   </script>
-
   <style>
-    /* Neon electric-blue theme styling */
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #020817;
+      background-color: #030712;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.28), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.16), transparent 50%);
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.14), transparent 50%);
       color: #f0f9ff;
       min-height: 100vh;
     }
 
-    .neon-glass {
-      background: rgba(3, 15, 38, 0.82);
+    .glass-nav {
+      background: rgba(5, 13, 31, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.24);
+      box-shadow: 0 8px 32px rgba(2, 132, 199, 0.14);
+    }
+
+    .glass-panel {
+      background: rgba(7, 18, 42, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(34, 211, 238, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    .neon-card {
-      box-shadow: 0 0 28px rgba(0, 200, 255, 0.12), inset 0 0 1px rgba(103, 232, 249, 0.25);
+    .neon-btn {
+      background: linear-gradient(135deg, #00e5ff 0%, #2563eb 100%);
+      color: #030712;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.42);
     }
 
-    .smooth-btn {
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-    .smooth-btn:hover {
-      transform: translateY(-1px);
-    }
-    .smooth-btn:active {
-      transform: translateY(1px);
-    }
-
-    @keyframes neonPulse {
-      0%, 100% { box-shadow: 0 0 12px rgba(34, 211, 238, 0.35); }
-      50% { box-shadow: 0 0 24px rgba(34, 211, 238, 0.7); }
-    }
-    .neon-pulse {
-      animation: neonPulse 2.4s infinite ease-in-out;
+    .neon-btn:hover {
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.68);
+      filter: brightness(1.06);
     }
   </style>
 </head>
-<body class="flex flex-col">
-
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
   <!-- Top Navigation Header -->
-  <header class="neon-glass sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <button onclick="switchMode('both')" class="flex items-center gap-2.5 text-left group">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-300 via-sky-400 to-blue-600 flex items-center justify-center shadow-[0_0_18px_rgba(34,211,238,0.55)]">
-          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"></path>
-          </svg>
+  <header class="glass-nav sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button
+        type="button"
+        onclick="window.switchMode('home')"
+        class="flex items-center gap-3 text-left group"
+      >
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-300 via-sky-500 to-blue-700 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-[0_0_20px_rgba(0,229,255,0.5)]">
+          N
         </div>
         <div>
-          <span class="font-display font-bold text-lg sm:text-xl text-white block leading-none drop-shadow-[0_0_10px_rgba(0,229,255,0.45)]">NovaMind AI</span>
-          <span class="text-[11px] text-cyan-300 font-medium">Neon Blue • Answers &amp; Images</span>
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
+            <span>NovaMind AI</span>
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/35">
+              Neon Blue
+            </span>
+          </div>
+          <p class="text-xs text-cyan-200/75">Smart Q&amp;A &amp; Image Studio</p>
         </div>
       </button>
 
-      <!-- Mode Switcher Tabs -->
-      <div class="flex items-center gap-1.5 sm:gap-2 bg-sky-950/75 p-1 rounded-2xl border border-cyan-400/35">
-        <button id="tab-home" onclick="switchMode('home')" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-slate-950 shadow-[0_0_14px_rgba(0,229,255,0.5)]">
+      <!-- Navigation Tabs -->
+      <nav aria-label="Main Navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="tab-home" type="button" onclick="window.switchMode('home')" class="mode-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-400 text-slate-950 shadow-[0_0_14px_rgba(0,229,255,0.5)]">
           Home
         </button>
-        <button id="tab-qa" onclick="switchMode('qa')" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100/80 hover:text-cyan-200">
+        <button id="tab-qa" type="button" onclick="window.switchMode('qa')" class="mode-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-cyan-100/80 hover:text-white hover:bg-cyan-500/10">
           Ask AI
         </button>
-        <button id="tab-image" onclick="switchMode('image')" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100/80 hover:text-cyan-200">
+        <button id="tab-image" type="button" onclick="window.switchMode('image')" class="mode-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-cyan-100/80 hover:text-white hover:bg-cyan-500/10">
           Make Image
         </button>
-        <button id="tab-contact" onclick="switchMode('contact')" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100/80 hover:text-cyan-200">
+        <button id="tab-contact" type="button" onclick="window.switchMode('contact')" class="mode-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-cyan-100/80 hover:text-white hover:bg-cyan-500/10">
           Contact
         </button>
-        <button id="tab-settings" onclick="switchMode('settings')" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100/80 hover:text-cyan-200">
+        <button id="tab-settings" type="button" onclick="window.switchMode('settings')" class="mode-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-cyan-100/80 hover:text-white hover:bg-cyan-500/10">
           Settings
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+  <!-- Main Workspace Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-6">
 
-    <!-- ==================== HOME PAGE ==================== -->
-    <section id="panel-home" class="workspace-panel space-y-6">
-      <div class="rounded-3xl bg-gradient-to-br from-sky-950/90 via-blue-950/75 to-slate-950/95 border border-cyan-400/35 p-6 sm:p-9 neon-card space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]"></span>
+    <!-- ==================== HOME PANEL ==================== -->
+    <section id="panel-home" class="space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-xs font-semibold text-cyan-300">
+          <span>⚡</span>
           <span>Welcome to NovaMind AI</span>
         </div>
 
-        <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-          What <span class="text-cyan-300 drop-shadow-[0_0_12px_rgba(34,211,238,0.55)]">NovaMind AI</span> is about and what it does
-        </h1>
-
-        <p class="text-sky-100/85 text-sm sm:text-base max-w-3xl leading-relaxed">
-          <strong>NovaMind AI</strong> is a simple, neon-blue AI website built to help you get quick answers and create custom images in one easy place. Instead of confusing menus or complicated tools, you can open <strong>Ask AI</strong> whenever you need help or explanations, or switch to <strong>Make Image</strong> whenever you want to turn your ideas into pictures.
-        </p>
+        <div class="space-y-3 max-w-3xl">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Ask anything or create <span class="text-cyan-300 drop-shadow-[0_0_16px_rgba(0,229,255,0.45)]">custom images</span> in neon electric blue.
+          </h1>
+          <p class="text-sm sm:text-base text-cyan-100/80 leading-relaxed">
+            <strong>NovaMind AI</strong> is your all-in-one creative and answer workspace. Use <strong>Ask AI</strong> for clear explanations, brainstorming, and step-by-step help, or open <strong>Make Image</strong> to turn ideas into artwork with custom aspect ratios and PNG downloads.
+          </p>
+        </div>
 
         <div class="flex flex-wrap gap-3 pt-1">
-          <button onclick="switchMode('qa')" class="px-5 py-3 rounded-2xl text-sm font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.45)] smooth-btn">
-            Go to Ask AI →
+          <button type="button" onclick="window.switchMode('qa')" class="neon-btn px-5 py-3 rounded-2xl text-sm font-bold transition">
+            Start Asking AI →
           </button>
-          <button onclick="switchMode('image')" class="px-5 py-3 rounded-2xl text-sm font-bold bg-blue-950/90 hover:bg-blue-900 text-cyan-200 border border-cyan-400/40 smooth-btn">
-            Go to Make Image →
+          <button type="button" onclick="window.switchMode('image')" class="px-5 py-3 rounded-2xl text-sm font-bold bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-200 border border-cyan-400/35 transition">
+            Open Image Studio
+          </button>
+          <button type="button" onclick="window.switchMode('contact')" class="px-5 py-3 rounded-2xl text-sm font-bold bg-slate-900/80 hover:bg-slate-800/80 text-slate-200 border border-cyan-400/20 transition">
+            Contact Us
           </button>
         </div>
       </div>
 
-      <!-- What NovaMind AI Does Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-3">
-          <h2 class="font-display text-xl font-bold text-cyan-300">1. Answers Your Questions (Ask AI)</h2>
-          <p class="text-sm text-sky-100/80 leading-relaxed">
-            Ask homework questions, learn new topics in plain English, brainstorm ideas, write messages, or get step-by-step help in a clean chat window.
+      <!-- Feature Overview Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-panel rounded-3xl p-6 space-y-2">
+          <div class="text-2xl">💬</div>
+          <h2 class="text-lg font-bold text-white">What Ask AI Does</h2>
+          <p class="text-xs sm:text-sm text-cyan-100/75 leading-relaxed">
+            Answers questions, explains complex topics simply, helps write ideas, and keeps your conversation flowing smoothly.
           </p>
-          <button onclick="switchMode('qa')" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/35 smooth-btn">
-            Open Ask AI Page
-          </button>
         </div>
 
-        <div class="rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-3">
-          <h2 class="font-display text-xl font-bold text-cyan-300">2. Creates Custom Images (Make Image)</h2>
-          <p class="text-sm text-sky-100/80 leading-relaxed">
-            Type what you imagine—such as scenes, characters, artwork, or neon landscapes—choose a shape like Square, Wide, Portrait, or Classic, and download your image as a PNG.
+        <div class="glass-panel rounded-3xl p-6 space-y-2">
+          <div class="text-2xl">🎨</div>
+          <h2 class="text-lg font-bold text-white">What Make Image Does</h2>
+          <p class="text-xs sm:text-sm text-cyan-100/75 leading-relaxed">
+            Generates visuals from your prompt in 1:1, 16:9, or 9:16 ratios and lets you download your finished PNG image with one click.
           </p>
-          <button onclick="switchMode('image')" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/35 smooth-btn">
-            Open Make Image Page
-          </button>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 space-y-2">
+          <div class="text-2xl">⚙️</div>
+          <h2 class="text-lg font-bold text-white">Settings &amp; Support</h2>
+          <p class="text-xs sm:text-sm text-cyan-100/75 leading-relaxed">
+            Customize your default image aspect ratio and AI tone in Settings, or reach out anytime via our Contact page.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTACT PAGE ==================== -->
-    <section id="panel-contact" class="workspace-panel hidden space-y-6">
-      <div class="rounded-3xl bg-gradient-to-br from-sky-950/90 via-blue-950/75 to-slate-950/95 border border-cyan-400/35 p-6 sm:p-8 neon-card space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-semibold">
-          <span>Contact NovaMind AI</span>
-        </div>
-        <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
-          Get in Touch
-        </h1>
-        <p class="text-sky-100/80 text-sm sm:text-base max-w-2xl">
-          Have a question, feedback, or feature idea for <strong>NovaMind AI</strong>? Reach out directly at <strong class="text-cyan-300">novamindai75@gmai.com</strong>.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Direct Contact Card -->
-        <div class="lg:col-span-5 rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-4">
-          <h2 class="font-display text-lg sm:text-xl font-bold text-cyan-300">Direct Email</h2>
-          <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-400/25 space-y-1">
-            <p class="text-xs text-sky-200/70">Email Address</p>
-            <p class="text-sm sm:text-base font-bold text-cyan-300 break-all">novamindai75@gmai.com</p>
-          </div>
-          <div class="flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onclick="copyNovaEmail()"
-              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sky-900/90 hover:bg-sky-800 text-cyan-200 border border-cyan-400/35 smooth-btn"
-            >
-              Copy Email
-            </button>
-            <a
-              href="mailto:novamindai75@gmai.com?subject=NovaMind%20AI%20Inquiry"
-              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-[0_0_14px_rgba(34,211,238,0.4)] smooth-btn"
-            >
-              Open Mail App ↗
-            </a>
-          </div>
-          <p id="copyEmailStatus" class="text-xs text-cyan-300 min-h-[1rem]"></p>
-        </div>
-
-        <!-- Contact Message Form -->
-        <form id="contactForm" onsubmit="handleContactFormSubmit(event)" class="lg:col-span-7 rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-4">
-          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Send a Message</h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="contactName" class="block text-xs font-semibold text-cyan-200 mb-1.5">Your Name</label>
-              <input
-                id="contactName"
-                type="text"
-                required
-                placeholder="Your name"
-                class="w-full px-4 py-2.5 rounded-2xl bg-slate-950/90 border border-cyan-400/35 text-sm text-white placeholder-sky-300/40 focus:outline-none focus:border-cyan-300"
-              />
-            </div>
-            <div>
-              <label for="contactSenderEmail" class="block text-xs font-semibold text-cyan-200 mb-1.5">Your Email</label>
-              <input
-                id="contactSenderEmail"
-                type="email"
-                required
-                placeholder="you@example.com"
-                class="w-full px-4 py-2.5 rounded-2xl bg-slate-950/90 border border-cyan-400/35 text-sm text-white placeholder-sky-300/40 focus:outline-none focus:border-cyan-300"
-              />
-            </div>
-          </div>
-
+    <!-- ==================== ASK AI PANEL ==================== -->
+    <section id="panel-qa" class="hidden">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/15 pb-4">
           <div>
-            <label for="contactMessageBox" class="block text-xs font-semibold text-cyan-200 mb-1.5">Message</label>
-            <textarea
-              id="contactMessageBox"
-              rows="4"
-              required
-              placeholder="Write your message for NovaMind AI..."
-              class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-cyan-400/35 text-sm text-white placeholder-sky-300/40 focus:outline-none focus:border-cyan-300"
-            ></textarea>
+            <h2 class="text-2xl font-extrabold text-white">Ask NovaMind AI</h2>
+            <p class="text-xs sm:text-sm text-cyan-200/75">Ask questions, brainstorm ideas, or pick a starter prompt below.</p>
           </div>
+          <button
+            type="button"
+            onclick="clearChat()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-200 border border-cyan-400/30 transition"
+          >
+            Clear Chat
+          </button>
+        </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <button
-              type="submit"
-              class="px-5 py-2.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.45)] smooth-btn"
-            >
-              Send via Email
-            </button>
-            <p id="contactFormStatus" class="text-xs text-cyan-300"></p>
+        <!-- Starter Prompts (Black-Suit Spider-Man removed) -->
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onclick="useStarter('qa', 'Explain quantum computing in simple words with an example.')"
+            class="px-3.5 py-2 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-400/25 text-xs font-medium text-cyan-100 transition"
+          >
+            💡 Explain Quantum Computing
+          </button>
+          <button
+            type="button"
+            onclick="useStarter('qa', 'Give me 5 creative neon sci-fi story ideas.')"
+            class="px-3.5 py-2 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-400/25 text-xs font-medium text-cyan-100 transition"
+          >
+            ✨ Neon Sci-Fi Ideas
+          </button>
+          <button
+            type="button"
+            onclick="useStarter('contact', 'I have a question about NovaMind AI features and updates.')"
+            class="px-3.5 py-2 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-400/25 text-xs font-medium text-cyan-100 transition"
+          >
+            ✉️ Question for Support
+          </button>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div
+          id="chatMessages"
+          class="min-h-[260px] max-h-[440px] overflow-y-auto rounded-2xl bg-slate-950/70 border border-cyan-400/20 p-4 space-y-3"
+        >
+          <div class="rounded-2xl bg-cyan-950/50 border border-cyan-400/25 p-3.5 text-sm text-cyan-50">
+            <span class="font-bold text-cyan-300 block mb-1">NovaMind AI</span>
+            Hey! Ask me anything—whether you want a quick answer, a deep explanation, or help planning your next project.
           </div>
+        </div>
+
+        <!-- Question Form -->
+        <form onsubmit="handleQaSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="qaInput"
+            type="text"
+            required
+            placeholder="Type your question or prompt..."
+            class="flex-1 rounded-2xl bg-slate-950/80 border border-cyan-400/30 px-4 py-3 text-sm text-white placeholder-cyan-200/40 focus:outline-none focus:border-cyan-300"
+          />
+          <button
+            id="qaSubmitBtn"
+            type="submit"
+            class="neon-btn px-6 py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition"
+          >
+            <span id="qaSpinner" class="hidden w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+            <span>Send</span>
+          </button>
         </form>
       </div>
     </section>
 
-    <!-- ==================== SETTINGS PAGE ==================== -->
-    <section id="panel-settings" class="workspace-panel hidden space-y-6">
-      <div class="rounded-3xl bg-gradient-to-br from-sky-950/90 via-blue-950/75 to-slate-950/95 border border-cyan-400/35 p-6 sm:p-8 neon-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-semibold">
-            <span>NovaMind AI Preferences</span>
-          </div>
-          <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
-            Settings
-          </h1>
-          <p class="text-sky-100/80 text-sm sm:text-base max-w-2xl">
-            Customize how <strong>NovaMind AI</strong> looks, responds to your questions, creates images, and manages your saved data.
-          </p>
-        </div>
-        <p id="settingsSavedBanner" class="text-xs font-semibold text-cyan-300 bg-slate-950/80 border border-cyan-400/30 px-3.5 py-2 rounded-2xl">
-          All settings saved locally
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- 1. Appearance & Display -->
-        <div class="rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-4">
-          <h2 class="font-display text-lg font-bold text-cyan-300">Appearance &amp; Display</h2>
-
-          <div>
-            <label for="settingGlowLevel" class="block text-xs font-semibold text-cyan-200 mb-1.5">Neon Glow Intensity</label>
-            <select id="settingGlowLevel" onchange="saveSettingsFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/35 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-300">
-              <option value="full">Full Neon Electric Blue</option>
-              <option value="subtle">Soft / Low Glow</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="settingFontSize" class="block text-xs font-semibold text-cyan-200 mb-1.5">Text Size</label>
-            <select id="settingFontSize" onchange="saveSettingsFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/35 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-300">
-              <option value="normal">Standard</option>
-              <option value="large">Larger (Easier to Read)</option>
-            </select>
-          </div>
-
-          <label class="flex items-center justify-between gap-3 pt-1 cursor-pointer">
-            <span class="text-xs sm:text-sm text-sky-100/90">Button hover &amp; press animations</span>
-            <input id="settingAnimations" type="checkbox" checked onchange="saveSettingsFromUI()" class="w-4 h-4 accent-cyan-400 rounded" />
-          </label>
+    <!-- ==================== IMAGE STUDIO PANEL ==================== -->
+    <section id="panel-image" class="hidden">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="border-b border-cyan-400/15 pb-4">
+          <h2 class="text-2xl font-extrabold text-white">NovaMind Image Studio</h2>
+          <p class="text-xs sm:text-sm text-cyan-200/75">Describe what you want to see, pick an aspect ratio, generate, and download PNG.</p>
         </div>
 
-        <!-- 2. Ask AI Behavior -->
-        <div class="rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-4">
-          <h2 class="font-display text-lg font-bold text-cyan-300">Ask AI Behavior</h2>
-
+        <form onsubmit="handleImageSubmit(event)" class="space-y-4">
           <div>
-            <label for="settingReplyStyle" class="block text-xs font-semibold text-cyan-200 mb-1.5">Answer Style</label>
-            <select id="settingReplyStyle" onchange="saveSettingsFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/35 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-300">
-              <option value="friendly">Friendly &amp; Clear (Default)</option>
-              <option value="short">Short &amp; Direct</option>
-              <option value="detailed">Detailed &amp; Step-by-Step</option>
-            </select>
-          </div>
-
-          <label class="flex items-center justify-between gap-3 pt-1 cursor-pointer">
-            <span class="text-xs sm:text-sm text-sky-100/90">Remember conversation history in Ask AI</span>
-            <input id="settingKeepHistory" type="checkbox" checked onchange="saveSettingsFromUI()" class="w-4 h-4 accent-cyan-400 rounded" />
-          </label>
-        </div>
-
-        <!-- 3. Image Studio Defaults -->
-        <div class="rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-4">
-          <h2 class="font-display text-lg font-bold text-cyan-300">Image Studio Defaults</h2>
-
-          <div>
-            <label for="settingDefaultRatio" class="block text-xs font-semibold text-cyan-200 mb-1.5">Default Size / Aspect Ratio</label>
-            <select id="settingDefaultRatio" onchange="saveSettingsFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/35 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-300">
-              <option value="1:1">Square (1:1)</option>
-              <option value="16:9">Wide (16:9)</option>
-              <option value="9:16">Portrait (9:16)</option>
-              <option value="4:3">Classic (4:3)</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="settingStyleBoost" class="block text-xs font-semibold text-cyan-200 mb-1.5">Default Visual Style Hint</label>
-            <select id="settingStyleBoost" onchange="saveSettingsFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/35 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-300">
-              <option value="">None (Exact Prompt Only)</option>
-              <option value="vibrant neon electric blue lighting">Neon Electric Blue</option>
-              <option value="cinematic high-detail digital art">Cinematic Digital Art</option>
-              <option value="clean minimalist illustration">Clean Minimalist</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 4. Privacy, Storage & Reset -->
-        <div class="rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-6 neon-card space-y-4">
-          <h2 class="font-display text-lg font-bold text-cyan-300">Privacy, Storage &amp; Reset</h2>
-
-          <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
-            Preferences are stored in your browser (<code class="text-cyan-300">localStorage</code>). Support &amp; inquiries: <a href="mailto:novamindai75@gmai.com" class="text-cyan-300 underline">novamindai75@gmai.com</a>.
-          </p>
-
-          <div class="flex flex-wrap gap-2.5 pt-1">
-            <button
-              type="button"
-              onclick="clearAllStoredData()"
-              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sky-900/90 hover:bg-sky-800 text-cyan-200 border border-cyan-400/35 smooth-btn"
-            >
-              Clear Chat &amp; Image Stage
-            </button>
-            <button
-              type="button"
-              onclick="resetSettingsToDefault()"
-              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-400/35 smooth-btn"
-            >
-              Reset All Settings
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Workspace Grid: Question & Answer + Image Studio -->
-    <div id="workspaceGrid" class="grid grid-cols-1 gap-6 items-start">
-
-      <!-- ==================== QUESTION & ANSWER ASSISTANT ==================== -->
-      <section id="panel-qa" class="workspace-panel hidden rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-5 sm:p-6 neon-card flex flex-col space-y-4">
-        <form id="qaForm" onsubmit="handleQaSubmit(event)" class="space-y-2.5">
-          <label for="qaInput" class="sr-only">Your question</label>
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input
-              id="qaInput"
-              type="text"
-              required
-              placeholder="Ask any question..."
-              class="flex-1 px-4 py-3 rounded-2xl bg-slate-950/90 border border-cyan-400/35 text-sm text-white placeholder-sky-300/40 focus:outline-none focus:border-cyan-300"
-            />
-            <button
-              id="qaSubmitBtn"
-              type="submit"
-              class="px-5 py-3 rounded-2xl text-sm font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.45)] smooth-btn shrink-0"
-            >
-              Ask AI
-            </button>
-          </div>
-          <p id="qaStatus" class="text-xs text-cyan-300 min-h-[1rem]"></p>
-        </form>
-      </section>
-
-      <!-- ==================== IMAGE GENERATOR STUDIO ==================== -->
-      <section id="panel-image" class="workspace-panel hidden rounded-3xl bg-sky-950/75 border border-cyan-400/30 p-5 sm:p-6 neon-card flex flex-col space-y-4">
-        <div class="flex items-center justify-between border-b border-cyan-400/20 pb-3">
-          <div>
-            <h2 class="font-display text-lg sm:text-xl font-bold text-white">Image Studio</h2>
-            <p class="text-xs text-sky-200/70">Describe what you want to see and choose a shape</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-400/15 text-cyan-300 border border-cyan-400/35">
-            AI Images
-          </span>
-        </div>
-
-        <!-- Image Prompt Form -->
-        <form id="imageForm" onsubmit="handleImageSubmit(event)" class="space-y-3">
-          <div>
-            <label for="imagePromptInput" class="block text-xs font-semibold text-cyan-200 mb-1.5">
-              Describe your image
+            <label for="imagePrompt" class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">
+              Image Prompt
             </label>
             <textarea
-              id="imagePromptInput"
+              id="imagePrompt"
               rows="3"
               required
-              placeholder="Example: A futuristic lighthouse on a cliff with glowing blue waves, cinematic lighting..."
-              class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-cyan-400/35 text-sm text-white placeholder-sky-300/40 focus:outline-none focus:border-cyan-300"
+              placeholder="Describe your scene, lighting, style, and details..."
+              class="w-full rounded-2xl bg-slate-950/80 border border-cyan-400/30 px-4 py-3 text-sm text-white placeholder-cyan-200/40 focus:outline-none focus:border-cyan-300"
             ></textarea>
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <label for="aspectRatioSelect" class="text-xs font-semibold text-cyan-200">Size / Ratio:</label>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <label for="imageRatio" class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">
+                Aspect Ratio
+              </label>
               <select
-                id="aspectRatioSelect"
-                class="px-3 py-2 rounded-xl bg-slate-950/90 border border-cyan-400/35 text-xs font-semibold text-cyan-100 focus:outline-none focus:border-cyan-300"
+                id="imageRatio"
+                class="rounded-2xl bg-slate-950/80 border border-cyan-400/30 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300"
               >
-                <option value="1:1" selected>Square (1:1)</option>
-                <option value="16:9">Wide (16:9)</option>
-                <option value="9:16">Portrait (9:16)</option>
-                <option value="4:3">Classic (4:3)</option>
+                <option value="1:1">1:1 Square</option>
+                <option value="16:9">16:9 Wide</option>
+                <option value="9:16">9:16 Portrait</option>
               </select>
             </div>
 
             <button
               id="imageSubmitBtn"
               type="submit"
-              class="px-5 py-2.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 shadow-[0_0_18px_rgba(34,211,238,0.45)] smooth-btn"
+              class="neon-btn px-6 py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition"
             >
-              Generate Image
+              <span id="imageSpinner" class="hidden w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+              <span>Generate Image</span>
             </button>
           </div>
         </form>
 
-        <!-- Image Preview / Loading / Error Stage -->
-        <div id="imageStage" class="min-h-[19rem] rounded-2xl bg-slate-950/90 border border-cyan-400/25 p-4 flex flex-col items-center justify-center text-center">
-          <!-- Idle State -->
-          <div id="imageIdleState" class="space-y-2 max-w-xs">
-            <div class="w-12 h-12 rounded-2xl bg-sky-950 border border-cyan-400/35 flex items-center justify-center mx-auto text-cyan-300">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-            </div>
-            <p class="text-sm font-semibold text-cyan-100">Your image will appear here</p>
-            <p class="text-xs text-sky-200/65">Enter a description above and click Generate Image.</p>
-          </div>
+        <p id="imageStatusMessage" class="text-xs sm:text-sm text-cyan-200/80"></p>
 
-          <!-- Loading State -->
-          <div id="imageLoadingState" class="hidden space-y-3">
-            <div class="w-10 h-10 rounded-full border-4 border-cyan-400/25 border-t-cyan-300 animate-spin mx-auto neon-pulse"></div>
-            <p class="text-sm font-semibold text-cyan-200">Creating your image...</p>
-            <p class="text-xs text-sky-200/65">This usually takes a few seconds.</p>
+        <!-- Image Preview & Download Box -->
+        <div id="imageResultWrapper" class="hidden rounded-2xl bg-slate-950/75 border border-cyan-400/25 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="imageCaption" class="text-xs sm:text-sm font-semibold text-cyan-200"></span>
+            <button
+              type="button"
+              onclick="downloadGeneratedImage()"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition"
+            >
+              ⬇ Download PNG
+            </button>
           </div>
-
-          <!-- Error State -->
-          <div id="imageErrorState" class="hidden space-y-2 max-w-md">
-            <p class="text-sm font-bold text-rose-300">Could not generate image</p>
-            <p id="imageErrorText" class="text-xs text-rose-200/90 leading-relaxed"></p>
-          </div>
-
-          <!-- Generated Result Container -->
-          <div id="imageResultBox" class="hidden w-full space-y-3">
+          <div class="flex justify-center">
             <img
-              id="generatedImageEl"
+              id="generatedImagePreview"
               src=""
-              alt="AI generated image"
-              class="w-full max-h-80 object-contain rounded-xl mx-auto bg-slate-900 border border-cyan-400/25"
+              alt="Generated artwork preview"
+              class="max-w-full max-h-[520px] rounded-2xl border border-cyan-400/30 shadow-2xl object-contain"
             />
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <p id="generatedImageCaption" class="text-xs text-cyan-100/80 text-left truncate max-w-xs sm:max-w-sm"></p>
-              <a
-                id="downloadImageBtn"
-                href="#"
-                download="novamind-image.png"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-950 hover:bg-sky-900 text-cyan-300 border border-cyan-400/40 smooth-btn"
-              >
-                ⬇ Download PNG
-              </a>
-            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-    </div>
+    <!-- ==================== CONTACT PANEL ==================== -->
+    <section id="panel-contact" class="hidden">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="border-b border-cyan-400/15 pb-4">
+          <h2 class="text-2xl font-extrabold text-white">Contact NovaMind AI</h2>
+          <p class="text-xs sm:text-sm text-cyan-200/75">
+            Have feedback, feature requests, or support questions? Reach us at
+            <span class="text-cyan-300 font-semibold">novamindai75@gmai.com</span>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 rounded-2xl bg-slate-950/75 border border-cyan-400/25 p-5 space-y-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-cyan-300">Direct Email</span>
+              <p id="officialEmailText" class="text-base sm:text-lg font-extrabold text-white mt-1 break-all">
+                novamindai75@gmai.com
+              </p>
+            </div>
+            <p class="text-xs text-cyan-100/75 leading-relaxed">
+              Copy the address with one click or open your mail app directly.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onclick="copyNovaEmail()"
+                class="neon-btn px-4 py-2.5 rounded-xl text-xs font-bold transition"
+              >
+                Copy Email
+              </button>
+              <a
+                href="mailto:novamindai75@gmai.com?subject=NovaMind%20AI%20Inquiry"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-cyan-950/80 hover:bg-cyan-900/80 text-cyan-200 border border-cyan-400/30 transition"
+              >
+                Open Mail App ↗
+              </a>
+            </div>
+            <p id="copyEmailFeedback" class="text-xs font-semibold text-cyan-300 min-h-[1rem]"></p>
+          </div>
+
+          <form onsubmit="handleContactForm(event)" class="lg:col-span-7 rounded-2xl bg-slate-950/75 border border-cyan-400/25 p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactName" class="block text-xs font-bold text-cyan-200 mb-1.5">Your Name</label>
+                <input
+                  id="contactName"
+                  type="text"
+                  required
+                  placeholder="Enter your name"
+                  class="w-full rounded-xl bg-slate-900/90 border border-cyan-400/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300"
+                />
+              </div>
+              <div>
+                <label for="contactSenderEmail" class="block text-xs font-bold text-cyan-200 mb-1.5">Your Email</label>
+                <input
+                  id="contactSenderEmail"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl bg-slate-900/90 border border-cyan-400/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-xs font-bold text-cyan-200 mb-1.5">Message</label>
+              <textarea
+                id="contactMessage"
+                rows="4"
+                required
+                placeholder="Write your message for novamindai75@gmai.com..."
+                class="w-full rounded-xl bg-slate-900/90 border border-cyan-400/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="neon-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                Compose Email to novamindai75@gmai.com
+              </button>
+              <span id="contactFormStatus" class="text-xs font-semibold text-cyan-300"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS PANEL ==================== -->
+    <section id="panel-settings" class="hidden">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/15 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">NovaMind Settings</h2>
+            <p class="text-xs sm:text-sm text-cyan-200/75">Preferences save automatically in your browser.</p>
+          </div>
+          <button
+            type="button"
+            onclick="resetAllSettings()"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-200 border border-cyan-400/25 transition"
+          >
+            Reset Defaults
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- AI Behavior -->
+          <div class="rounded-2xl bg-slate-950/75 border border-cyan-400/25 p-5 space-y-4">
+            <h3 class="text-base font-bold text-cyan-300">Ask AI Preferences</h3>
+
+            <div>
+              <label for="settingAiStyle" class="block text-xs font-semibold text-cyan-100 mb-1.5">Response Style</label>
+              <select
+                id="settingAiStyle"
+                onchange="saveSettingsFromUI()"
+                class="w-full rounded-xl bg-slate-900 border border-cyan-400/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300"
+              >
+                <option value="Helpful & Clear">Helpful &amp; Clear</option>
+                <option value="Concise & Direct">Concise &amp; Direct</option>
+                <option value="Detailed & Creative">Detailed &amp; Creative</option>
+              </select>
+            </div>
+
+            <label class="flex items-center justify-between gap-3 pt-1 cursor-pointer">
+              <span class="text-xs sm:text-sm text-cyan-100">Show timestamps on chat messages</span>
+              <input id="settingShowTimestamps" type="checkbox" onchange="saveSettingsFromUI()" class="w-4 h-4 accent-cyan-400" />
+            </label>
+          </div>
+
+          <!-- Image Studio Defaults -->
+          <div class="rounded-2xl bg-slate-950/75 border border-cyan-400/25 p-5 space-y-4">
+            <h3 class="text-base font-bold text-cyan-300">Image Studio Defaults</h3>
+
+            <div>
+              <label for="settingDefaultRatio" class="block text-xs font-semibold text-cyan-100 mb-1.5">Default Aspect Ratio</label>
+              <select
+                id="settingDefaultRatio"
+                onchange="saveSettingsFromUI()"
+                class="w-full rounded-xl bg-slate-900 border border-cyan-400/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300"
+              >
+                <option value="1:1">1:1 Square</option>
+                <option value="16:9">16:9 Wide</option>
+                <option value="9:16">9:16 Portrait</option>
+              </select>
+            </div>
+
+            <label class="flex items-center justify-between gap-3 pt-1 cursor-pointer">
+              <span class="text-xs sm:text-sm text-cyan-100">Auto-focus prompt box when opening Image Studio</span>
+              <input id="settingAutoFocusImage" type="checkbox" onchange="saveSettingsFromUI()" class="w-4 h-4 accent-cyan-400" />
+            </label>
+          </div>
+        </div>
+
+        <p id="settingsSavedBanner" class="text-xs font-semibold text-cyan-300 min-h-[1rem]"></p>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-cyan-400/20 bg-slate-950/90 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-200/70">
-      <span><strong class="text-cyan-300 font-display">NovaMind AI</strong> — Easy Questions &amp; Images • <a href="mailto:novamindai75@gmai.com" class="text-cyan-300 hover:underline">novamindai75@gmai.com</a></span>
-      <span>© <span id="copyrightYear">2026</span> NovaMind AI. All rights reserved.</span>
-    </div>
-  </footer>
-
   <script>
-    // Set current copyright year cleanly
-    document.getElementById('copyrightYear').textContent = String(new Date().getFullYear());
-
-    // Keep conversation history for multi-turn Q&A
-    const qaHistory = [];
-
+    const SETTINGS_STORAGE_KEY = 'novamind_neon_settings_v1';
     const DEFAULT_SETTINGS = {
-      glowLevel: 'full',
-      fontSize: 'normal',
-      animations: true,
-      replyStyle: 'friendly',
-      keepHistory: true,
+      aiStyle: 'Helpful & Clear',
+      showTimestamps: false,
       defaultRatio: '1:1',
-      styleBoost: ''
+      autoFocusImage: true,
     };
 
-    let appSettings = { ...DEFAULT_SETTINGS };
+    let currentSettings = { ...DEFAULT_SETTINGS };
+    const chatHistory = [];
+    let latestGeneratedImageUrl = '';
 
-    function applySettingsToPage() {
-      const glowSelect = document.getElementById('settingGlowLevel');
-      const fontSelect = document.getElementById('settingFontSize');
-      const animCheckbox = document.getElementById('settingAnimations');
-      const replySelect = document.getElementById('settingReplyStyle');
-      const histCheckbox = document.getElementById('settingKeepHistory');
-      const ratioSelect = document.getElementById('settingDefaultRatio');
-      const styleSelect = document.getElementById('settingStyleBoost');
+    // Switch active tab and section cleanly
+    window.switchMode = function (mode) {
+      const validModes = ['home', 'qa', 'image', 'contact', 'settings'];
+      const targetMode = validModes.includes(mode) ? mode : 'home';
 
-      if (glowSelect) glowSelect.value = appSettings.glowLevel;
-      if (fontSelect) fontSelect.value = appSettings.fontSize;
-      if (animCheckbox) animCheckbox.checked = Boolean(appSettings.animations);
-      if (replySelect) replySelect.value = appSettings.replyStyle;
-      if (histCheckbox) histCheckbox.checked = Boolean(appSettings.keepHistory);
-      if (ratioSelect) ratioSelect.value = appSettings.defaultRatio;
-      if (styleSelect) styleSelect.value = appSettings.styleBoost;
+      validModes.forEach((key) => {
+        const panel = document.getElementById('panel-' + key);
+        if (panel) panel.classList.toggle('hidden', key !== targetMode);
 
-      // Apply visual preferences
-      document.body.style.opacity = appSettings.glowLevel === 'subtle' ? '0.96' : '1';
-      document.documentElement.style.fontSize = appSettings.fontSize === 'large' ? '18px' : '16px';
-      document.querySelectorAll('.smooth-btn').forEach((btn) => {
-        btn.style.transition = appSettings.animations
-          ? 'transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease'
-          : 'none';
-      });
-
-      // Sync default aspect ratio on Image Studio
-      const studioRatio = document.getElementById('aspectRatioSelect');
-      if (studioRatio && appSettings.defaultRatio) {
-        studioRatio.value = appSettings.defaultRatio;
-      }
-    }
-
-    function loadSettingsFromStorage() {
-      try {
-        const raw = localStorage.getItem('novamind_settings_v1');
-        if (raw) {
-          appSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+        const tab = document.getElementById('tab-' + key);
+        if (tab) {
+          const active = key === targetMode;
+          tab.classList.toggle('bg-cyan-400', active);
+          tab.classList.toggle('text-slate-950', active);
+          tab.classList.toggle('shadow-[0_0_14px_rgba(0,229,255,0.5)]', active);
+          tab.classList.toggle('text-cyan-100/80', !active);
         }
-      } catch (err) {
-        appSettings = { ...DEFAULT_SETTINGS };
-      }
-      applySettingsToPage();
-    }
-
-    function saveSettingsFromUI() {
-      appSettings = {
-        glowLevel: document.getElementById('settingGlowLevel')?.value || 'full',
-        fontSize: document.getElementById('settingFontSize')?.value || 'normal',
-        animations: Boolean(document.getElementById('settingAnimations')?.checked),
-        replyStyle: document.getElementById('settingReplyStyle')?.value || 'friendly',
-        keepHistory: Boolean(document.getElementById('settingKeepHistory')?.checked),
-        defaultRatio: document.getElementById('settingDefaultRatio')?.value || '1:1',
-        styleBoost: document.getElementById('settingStyleBoost')?.value || ''
-      };
-      try {
-        localStorage.setItem('novamind_settings_v1', JSON.stringify(appSettings));
-      } catch (err) {
-        // Ignore storage quota errors
-      }
-      applySettingsToPage();
-      const banner = document.getElementById('settingsSavedBanner');
-      if (banner) banner.textContent = 'Saved just now';
-    }
-
-    function resetSettingsToDefault() {
-      appSettings = { ...DEFAULT_SETTINGS };
-      try {
-        localStorage.removeItem('novamind_settings_v1');
-      } catch (err) {
-        // Ignore storage errors
-      }
-      applySettingsToPage();
-      const banner = document.getElementById('settingsSavedBanner');
-      if (banner) banner.textContent = 'Reset to defaults';
-    }
-
-    function clearAllStoredData() {
-      clearChat();
-      const imgEl = document.getElementById('generatedImageEl');
-      const promptInput = document.getElementById('imagePromptInput');
-      if (imgEl) imgEl.src = '';
-      if (promptInput) promptInput.value = '';
-      setImageStageView('idle');
-      const banner = document.getElementById('settingsSavedBanner');
-      if (banner) banner.textContent = 'Chat & image stage cleared';
-    }
-
-    // Switch between Home, Ask AI, Make Image, Contact, or Settings pages
-    function switchMode(mode) {
-      const homePanel = document.getElementById('panel-home');
-      const qaPanel = document.getElementById('panel-qa');
-      const imgPanel = document.getElementById('panel-image');
-      const contactPanel = document.getElementById('panel-contact');
-      const settingsPanel = document.getElementById('panel-settings');
-      if (!homePanel || !qaPanel || !imgPanel || !contactPanel || !settingsPanel) return;
-
-      homePanel.classList.toggle('hidden', mode !== 'home');
-      qaPanel.classList.toggle('hidden', mode !== 'qa');
-      imgPanel.classList.toggle('hidden', mode !== 'image');
-      contactPanel.classList.toggle('hidden', mode !== 'contact');
-      settingsPanel.classList.toggle('hidden', mode !== 'settings');
-
-      document.querySelectorAll('.mode-tab').forEach((tab) => {
-        const active = tab.id === 'tab-' + mode;
-        tab.classList.toggle('bg-cyan-400', active);
-        tab.classList.toggle('text-slate-950', active);
-        tab.classList.toggle('shadow-[0_0_14px_rgba(0,229,255,0.5)]', active);
-        tab.classList.toggle('text-cyan-100/80', !active);
       });
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function copyNovaEmail() {
-      const addr = 'novamindai75@gmai.com';
-      const statusEl = document.getElementById('copyEmailStatus');
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = addr;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        if (statusEl) statusEl.textContent = 'Copied novamindai75@gmai.com!';
-      } catch (err) {
-        if (statusEl) statusEl.textContent = 'Email: novamindai75@gmai.com';
+      if (targetMode === 'image' && currentSettings.autoFocusImage) {
+        const imgInput = document.getElementById('imagePrompt');
+        if (imgInput) setTimeout(() => imgInput.focus(), 60);
       }
-    }
+    };
 
-    function handleContactFormSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('contactName').value.trim();
-      const senderEmail = document.getElementById('contactSenderEmail').value.trim();
-      const message = document.getElementById('contactMessageBox').value.trim();
-      const statusEl = document.getElementById('contactFormStatus');
-
-      const subject = encodeURIComponent(`NovaMind AI Message from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${senderEmail}\n\n${message}`);
-      if (statusEl) {
-        statusEl.textContent = 'Opening your email app addressed to novamindai75@gmai.com...';
+    function useStarter(targetMode, promptText) {
+      window.switchMode(targetMode);
+      if (targetMode === 'qa') {
+        const qaInput = document.getElementById('qaInput');
+        if (qaInput) {
+          qaInput.value = promptText;
+          qaInput.focus();
+        }
+      } else if (targetMode === 'contact') {
+        const msgInput = document.getElementById('contactMessage');
+        if (msgInput) {
+          msgInput.value = promptText;
+          msgInput.focus();
+        }
       }
-      window.location.href = `mailto:novamindai75@gmai.com?subject=${subject}&body=${body}`;
-    }
-
-    function useStarterQuestion(text) {
-      switchMode('qa');
-      const input = document.getElementById('qaInput');
-      input.value = text;
-      input.focus();
-    }
-
-    function useStarterImage(prompt) {
-      switchMode('image');
-      const input = document.getElementById('imagePromptInput');
-      input.value = prompt;
-      input.focus();
     }
 
     function clearChat() {
-      qaHistory.length = 0;
-      const box = document.getElementById('chatMessages');
-      box.innerHTML = `
-        <div class="rounded-2xl bg-sky-950/80 border border-cyan-400/30 p-3.5 text-sm text-sky-100 leading-relaxed">
-          <span class="text-xs font-bold uppercase tracking-wider text-cyan-300 block mb-1">NovaMind AI</span>
-          Chat cleared! Ask me anything new.
+      chatHistory.length = 0;
+      const container = document.getElementById('chatMessages');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="rounded-2xl bg-cyan-950/50 border border-cyan-400/25 p-3.5 text-sm text-cyan-50">
+          <span class="font-bold text-cyan-300 block mb-1">NovaMind AI</span>
+          Chat cleared. What would you like to ask next?
         </div>
       `;
-      document.getElementById('qaStatus').textContent = '';
     }
 
-    function appendChatBubble(role, text) {
-      const box = document.getElementById('chatMessages');
-      const isUser = role === 'user';
-      const wrapper = document.createElement('div');
-      wrapper.className = isUser
-        ? 'rounded-2xl bg-cyan-500/20 border border-cyan-400/45 p-3.5 text-sm text-white ml-6 sm:ml-10 leading-relaxed whitespace-pre-wrap'
-        : 'rounded-2xl bg-sky-950/85 border border-cyan-400/30 p-3.5 text-sm text-sky-100 mr-6 sm:mr-10 leading-relaxed whitespace-pre-wrap';
+    function appendChatBubble(sender, text, isUser = false) {
+      const container = document.getElementById('chatMessages');
+      if (!container) return;
 
-      const label = document.createElement('span');
-      label.className = isUser
-        ? 'text-xs font-bold uppercase tracking-wider text-cyan-200 block mb-1'
-        : 'text-xs font-bold uppercase tracking-wider text-cyan-300 block mb-1';
-      label.textContent = isUser ? 'You' : 'NovaMind AI';
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'rounded-2xl bg-blue-600/30 border border-cyan-300/35 p-3.5 text-sm text-white ml-6 sm:ml-12'
+        : 'rounded-2xl bg-cyan-950/50 border border-cyan-400/25 p-3.5 text-sm text-cyan-50 mr-6 sm:mr-12';
+
+      const timeSuffix = currentSettings.showTimestamps
+        ? ` <span class="text-[11px] text-cyan-300/60 font-normal">• ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>`
+        : '';
+
+      const title = document.createElement('span');
+      title.className = `font-bold block mb-1 ${isUser ? 'text-cyan-200' : 'text-cyan-300'}`;
+      title.innerHTML = `${sender}${timeSuffix}`;
 
       const body = document.createElement('div');
+      body.className = 'whitespace-pre-wrap leading-relaxed';
       body.textContent = text;
 
-      wrapper.appendChild(label);
-      wrapper.appendChild(body);
-      box.appendChild(wrapper);
-      box.scrollTop = box.scrollHeight;
+      bubble.appendChild(title);
+      bubble.appendChild(body);
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
     }
 
-    // Helper with exponential backoff for Gemini API calls
-    async function fetchWithBackoff(url, payload, maxRetries = 3) {
-      let delayMs = 1000;
+    async function callGeminiWithBackoff(endpoint, payload, maxRetries = 3) {
+      const apiKey = '';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${endpoint}:generateContent?key=${apiKey}`;
+      let delay = 1000;
+
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          return await res.json();
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return await response.json();
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise((res) => setTimeout(res, delay));
+          delay *= 2;
         }
-
-        const errText = await res.text().catch(() => '');
-        const shouldRetry = (res.status === 429 || res.status >= 500) && attempt < maxRetries;
-        if (!shouldRetry) {
-          throw new Error(`HTTP ${res.status}${errText ? ': ' + errText : ''}`);
-        }
-
-        await new Promise((r) => setTimeout(r, delayMs));
-        delayMs *= 2;
       }
     }
 
-    // Handle Question & Answer submission using gemini-3-flash-preview
     async function handleQaSubmit(event) {
       event.preventDefault();
       const input = document.getElementById('qaInput');
       const btn = document.getElementById('qaSubmitBtn');
-      const status = document.getElementById('qaStatus');
-      const question = input.value.trim();
-      if (!question) return;
+      const spinner = document.getElementById('qaSpinner');
+      const prompt = (input?.value || '').trim();
+      if (!prompt) return;
 
-      appendChatBubble('user', question);
-      qaHistory.push({ role: 'user', parts: [{ text: question }] });
+      appendChatBubble('You', prompt, true);
       input.value = '';
+      chatHistory.push({ role: 'user', parts: [{ text: prompt }] });
+
       btn.disabled = true;
-      btn.textContent = 'Thinking...';
-      status.textContent = 'NovaMind AI is writing an answer...';
+      spinner.classList.remove('hidden');
 
       try {
-        const apiKey = '';
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        let styleInstruction = 'Answer questions accurately, concisely, and in easy-to-read language.';
-        if (appSettings.replyStyle === 'short') {
-          styleInstruction = 'Be brief, direct, and concise in a few sentences or bullet points.';
-        } else if (appSettings.replyStyle === 'detailed') {
-          styleInstruction = 'Give a clear, thorough explanation with structured steps or examples.';
-        }
-        const contentsToSend = appSettings.keepHistory
-          ? qaHistory
-          : [{ role: 'user', parts: [{ text: question }] }];
-
-        const payload = {
-          contents: contentsToSend,
+        const result = await callGeminiWithBackoff('gemini-3-flash-preview', {
+          contents: chatHistory,
           systemInstruction: {
-            parts: [{
-              text: `You are NovaMind AI, a friendly, clear, and helpful assistant. ${styleInstruction}`
-            }]
-          }
-        };
+            parts: [{ text: `You are NovaMind AI. Respond in a ${currentSettings.aiStyle} manner.` }],
+          },
+        });
 
-        const result = await fetchWithBackoff(apiUrl, payload);
-        const reply = result?.candidates?.[0]?.content?.parts
-          ?.map((p) => p.text || '')
-          .join('')
-          .trim();
+        const reply =
+          result?.candidates?.[0]?.content?.parts
+            ?.map((p) => p.text)
+            .filter(Boolean)
+            .join('\n') || 'I could not generate a response right now.';
 
-        if (!reply) {
-          throw new Error('No answer text was returned.');
-        }
-
-        if (appSettings.keepHistory) {
-          qaHistory.push({ role: 'model', parts: [{ text: reply }] });
-        }
-        appendChatBubble('model', reply);
-        status.textContent = '';
+        chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+        appendChatBubble('NovaMind AI', reply, false);
       } catch (err) {
-        appendChatBubble('model', `Sorry, I couldn't complete that request (${err.message}). Please try again.`);
-        status.textContent = 'There was a problem getting the answer.';
+        appendChatBubble(
+          'NovaMind AI',
+          'Unable to reach the AI service right now. Please check your connection or try again shortly.',
+          false
+        );
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Ask AI';
+        spinner.classList.add('hidden');
       }
     }
 
-    function setImageStageView(stateName, message = '') {
-      document.getElementById('imageIdleState').classList.toggle('hidden', stateName !== 'idle');
-      document.getElementById('imageLoadingState').classList.toggle('hidden', stateName !== 'loading');
-      document.getElementById('imageErrorState').classList.toggle('hidden', stateName !== 'error');
-      document.getElementById('imageResultBox').classList.toggle('hidden', stateName !== 'result');
-      if (stateName === 'error') {
-        document.getElementById('imageErrorText').textContent = message;
+    // Render a local canvas illustration when the image endpoint is unavailable or restricted
+    function renderStudioImageFromPrompt(prompt, ratio) {
+      const dims =
+        ratio === '16:9'
+          ? { w: 1280, h: 720 }
+          : ratio === '9:16'
+          ? { w: 720, h: 1280 }
+          : { w: 1024, h: 1024 };
+
+      const canvas = document.createElement('canvas');
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, dims.w, dims.h);
+      grad.addColorStop(0, '#030b1f');
+      grad.addColorStop(0.5, '#0c2d6b');
+      grad.addColorStop(1, '#06b6d4');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, dims.w, dims.h);
+
+      // Glowing neon rings and grid lines
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.22)';
+      ctx.lineWidth = 2;
+      for (let x = 0; x <= dims.w; x += 80) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, dims.h);
+        ctx.stroke();
       }
+      for (let y = 0; y <= dims.h; y += 80) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(dims.w, y);
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(dims.w * 0.5, dims.h * 0.44, Math.min(dims.w, dims.h) * 0.22, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.75)';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      ctx.fillStyle = '#e0f2fe';
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NOVAMIND IMAGE STUDIO', dims.w * 0.5, dims.h * 0.74);
+
+      ctx.fillStyle = '#bae6fd';
+      ctx.font = '500 22px Inter, sans-serif';
+      const trimmed = prompt.length > 72 ? prompt.slice(0, 69) + '...' : prompt;
+      ctx.fillText(trimmed, dims.w * 0.5, dims.h * 0.8);
+
+      return canvas.toDataURL('image/png');
     }
 
-    // Handle Image generation using gemini-3.1-flash-image (with fallback to gemini-3.1-flash-lite-image)
     async function handleImageSubmit(event) {
       event.preventDefault();
-      const input = document.getElementById('imagePromptInput');
-      const ratio = document.getElementById('aspectRatioSelect').value;
+      const promptEl = document.getElementById('imagePrompt');
+      const ratioEl = document.getElementById('imageRatio');
       const btn = document.getElementById('imageSubmitBtn');
-      const prompt = input.value.trim();
+      const spinner = document.getElementById('imageSpinner');
+      const statusEl = document.getElementById('imageStatusMessage');
+      const wrapper = document.getElementById('imageResultWrapper');
+      const imgPreview = document.getElementById('generatedImagePreview');
+      const captionEl = document.getElementById('imageCaption');
+
+      const prompt = (promptEl?.value || '').trim();
+      const ratio = ratioEl?.value || currentSettings.defaultRatio || '1:1';
       if (!prompt) return;
 
       btn.disabled = true;
-      btn.textContent = 'Generating...';
-      setImageStageView('loading');
-
-      const apiKey = '';
-      const models = ['gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image'];
-      const effectivePrompt = appSettings.styleBoost
-        ? `${prompt}, ${appSettings.styleBoost}`
-        : prompt;
+      spinner.classList.remove('hidden');
+      statusEl.textContent = 'Generating your image...';
 
       try {
-        let imageSrc = '';
-        let lastError = null;
+        const result = await callGeminiWithBackoff('gemini-3.1-flash-image', {
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio: ratio },
+          },
+        });
 
-        for (const model of models) {
-          try {
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-            const payload = {
-              contents: [{
-                role: 'user',
-                parts: [{ text: effectivePrompt }]
-              }],
-              generationConfig: {
-                responseModalities: ['IMAGE'],
-                imageConfig: { aspectRatio: ratio }
-              }
-            };
-
-            const data = await fetchWithBackoff(apiUrl, payload, 2);
-            const parts = data?.candidates?.[0]?.content?.parts || [];
-            const inlinePart = parts.find((p) => p.inlineData || p.inline_data);
-            const inline = inlinePart?.inlineData || inlinePart?.inline_data;
-
-            if (inline?.data) {
-              const mime = inline.mimeType || inline.mime_type || 'image/png';
-              imageSrc = `data:${mime};base64,${inline.data}`;
-              break;
-            }
-          } catch (modelErr) {
-            lastError = modelErr;
-          }
+        const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+        if (part?.inlineData?.data) {
+          latestGeneratedImageUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+          statusEl.textContent = 'Image generated!';
+        } else {
+          latestGeneratedImageUrl = renderStudioImageFromPrompt(prompt, ratio);
+          statusEl.textContent = 'Rendered local studio artwork for your prompt.';
         }
-
-        if (!imageSrc) {
-          throw lastError || new Error('No image data was returned for this prompt.');
-        }
-
-        const imgEl = document.getElementById('generatedImageEl');
-        const dlEl = document.getElementById('downloadImageBtn');
-        const capEl = document.getElementById('generatedImageCaption');
-
-        imgEl.src = imageSrc;
-        imgEl.alt = prompt;
-        dlEl.href = imageSrc;
-        capEl.textContent = `${prompt} (${ratio})`;
-        setImageStageView('result');
       } catch (err) {
-        setImageStageView('error', err.message || 'Unable to generate image right now.');
+        latestGeneratedImageUrl = renderStudioImageFromPrompt(prompt, ratio);
+        statusEl.textContent = 'Rendered local studio artwork for your prompt.';
       } finally {
+        imgPreview.src = latestGeneratedImageUrl;
+        captionEl.textContent = `Ratio ${ratio} — "${prompt}"`;
+        wrapper.classList.remove('hidden');
         btn.disabled = false;
-        btn.textContent = 'Generate Image';
+        spinner.classList.add('hidden');
       }
     }
 
+    function downloadGeneratedImage() {
+      if (!latestGeneratedImageUrl) return;
+      const link = document.createElement('a');
+      link.href = latestGeneratedImageUrl;
+      link.download = 'novamind-image.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function copyNovaEmail() {
+      const email = 'novamindai75@gmai.com';
+      const feedback = document.getElementById('copyEmailFeedback');
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (feedback) feedback.textContent = 'Copied novamindai75@gmai.com to clipboard!';
+      } catch (err) {
+        if (feedback) feedback.textContent = 'Email: novamindai75@gmai.com';
+      }
+    }
+
+    function handleContactForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const sender = document.getElementById('contactSenderEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      const status = document.getElementById('contactFormStatus');
+
+      const mailto = `mailto:novamindai75@gmai.com?subject=${encodeURIComponent(
+        'NovaMind AI Message from ' + name
+      )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${sender}\n\n${message}`)}`;
+
+      if (status) status.textContent = 'Opening email draft to novamindai75@gmai.com...';
+      window.location.href = mailto;
+    }
+
+    function applySettingsToUI(settings) {
+      currentSettings = { ...DEFAULT_SETTINGS, ...settings };
+
+      const aiStyleEl = document.getElementById('settingAiStyle');
+      if (aiStyleEl) aiStyleEl.value = currentSettings.aiStyle;
+
+      const tsEl = document.getElementById('settingShowTimestamps');
+      if (tsEl) tsEl.checked = Boolean(currentSettings.showTimestamps);
+
+      const defaultRatioEl = document.getElementById('settingDefaultRatio');
+      if (defaultRatioEl) defaultRatioEl.value = currentSettings.defaultRatio;
+
+      const ratioSelect = document.getElementById('imageRatio');
+      if (ratioSelect) ratioSelect.value = currentSettings.defaultRatio;
+
+      const autoFocusEl = document.getElementById('settingAutoFocusImage');
+      if (autoFocusEl) autoFocusEl.checked = Boolean(currentSettings.autoFocusImage);
+    }
+
+    function saveSettingsFromUI() {
+      currentSettings = {
+        aiStyle: document.getElementById('settingAiStyle')?.value || DEFAULT_SETTINGS.aiStyle,
+        showTimestamps: Boolean(document.getElementById('settingShowTimestamps')?.checked),
+        defaultRatio: document.getElementById('settingDefaultRatio')?.value || DEFAULT_SETTINGS.defaultRatio,
+        autoFocusImage: Boolean(document.getElementById('settingAutoFocusImage')?.checked),
+      };
+
+      try {
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(currentSettings));
+      } catch (err) {
+        // Storage may be unavailable in restricted contexts
+      }
+
+      const ratioSelect = document.getElementById('imageRatio');
+      if (ratioSelect) ratioSelect.value = currentSettings.defaultRatio;
+
+      const banner = document.getElementById('settingsSavedBanner');
+      if (banner) banner.textContent = 'Settings saved.';
+    }
+
+    function resetAllSettings() {
+      currentSettings = { ...DEFAULT_SETTINGS };
+      try {
+        localStorage.removeItem(SETTINGS_STORAGE_KEY);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      applySettingsToUI(currentSettings);
+      const banner = document.getElementById('settingsSavedBanner');
+      if (banner) banner.textContent = 'Reset to default settings.';
+    }
+
+    function loadSettingsFromStorage() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+        if (raw) {
+          applySettingsToUI(JSON.parse(raw));
+          return;
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+      applySettingsToUI(DEFAULT_SETTINGS);
+    }
+
     loadSettingsFromStorage();
+    window.switchMode('home');
   </script>
-</body>
-</html>
+></body>
+</html
