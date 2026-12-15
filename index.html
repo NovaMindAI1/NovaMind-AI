@@ -329,6 +329,38 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-3 md:col-span-2">
+          <div>
+            <p class="text-sm font-bold text-white">Google Gemini API Key (For GitHub / External Hosting)</p>
+            <p class="text-xs text-slate-400">
+              Works automatically inside Preview. If you upload to GitHub or your own host, paste a free key from Google AI Studio below so AI Chat & Gemini Images work on your live site.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="geminiApiKeyInput"
+              type="password"
+              placeholder="Paste your AIza... Gemini API key here"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+            />
+            <button
+              type="button"
+              onclick="saveGeminiApiKey()"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition"
+            >
+              Save Key
+            </button>
+            <button
+              type="button"
+              onclick="clearGeminiApiKey()"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+            >
+              Remove Key
+            </button>
+          </div>
+          <p id="apiKeyStatusText" class="text-xs text-emerald-300"></p>
+        </div>
+
         <div class="rounded-2xl bg-slate-950 border border-slate-800 p-5 flex items-center justify-between gap-3">
           <div>
             <p class="text-sm font-bold text-white">Background Theme</p>
@@ -427,35 +459,48 @@
     let latestImageMime = 'image/png';
     let toastTimer = null;
 
+    function getStoredApiKey() {
+      try {
+        return (localStorage.getItem('novamind_gemini_key') || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveGeminiApiKey() {
+      const input = document.getElementById('geminiApiKeyInput');
+      const status = document.getElementById('apiKeyStatusText');
+      const val = (input?.value || '').trim();
+      if (!val) {
+        if (status) status.textContent = 'Please paste a valid API key first.';
+        return;
+      }
+      try {
+        localStorage.setItem('novamind_gemini_key', val);
+        if (status) status.textContent = 'API key saved in this browser! AI Chat & Image Studio are ready.';
+        showToast('Gemini API key saved!');
+      } catch (e) {
+        if (status) status.textContent = 'Could not save key in browser storage.';
+      }
+    }
+
+    function clearGeminiApiKey() {
+      try {
+        localStorage.removeItem('novamind_gemini_key');
+      } catch (e) {}
+      const input = document.getElementById('geminiApiKeyInput');
+      const status = document.getElementById('apiKeyStatusText');
+      if (input) input.value = '';
+      if (status) status.textContent = 'Saved API key removed.';
+      showToast('API key removed.');
+    }
+
     function showToast(msg) {
-      const box = document.getElementById('studioToast');
-      const txt = document.getElementById('studioToastText');
-      if (!box || !txt) return;
-      txt.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
-    }
-
-    function switchWorkspaceView(viewName) {
-      const views = ['chat', 'image', 'contact', 'settings'];
-      views.forEach((v) => {
-        const panel = document.getElementById('view-' + v);
-        const navBtn = document.getElementById('nav-' + v);
-        const isActive = v === viewName;
-        if (panel) panel.classList.toggle('hidden', !isActive);
-        if (navBtn) {
-          navBtn.className = isActive
-            ? 'w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 transition'
-            : 'w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition';
-        }
-      });
-    }
-
+// ... existing code ... -->
     // =========================================================================
     // 2. REAL GEMINI AI HELPERS (TEXT CHAT & REAL IMAGE GENERATION)
     // =========================================================================
-    async function fetchWithBackoff(url, options, maxRetries = 3) {
+    async function fetchWithBackoff(url, options, maxRetries = 2) {
       let delay = 1000;
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
@@ -473,7 +518,7 @@
     }
 
     async function generateRealAiReply(userPrompt) {
-      const apiKey = "";
+      const apiKey = getStoredApiKey();
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
       const payload = {
         contents: [{ parts: [{ text: userPrompt }] }],
@@ -493,8 +538,15 @@
       return text;
     }
 
+    function buildPollinationsFallbackUrl(promptText, styleName, ratio) {
+      const dims = ratio === '16:9' ? { w: 1024, h: 576 } : ratio === '9:16' ? { w: 576, h: 1024 } : { w: 768, h: 768 };
+      const seed = Math.floor(Math.random() * 1000000);
+      const query = encodeURIComponent(`${promptText}, ${styleName}, high quality detailed`);
+      return `https://image.pollinations.ai/prompt/${query}?width=${dims.w}&height=${dims.h}&seed=${seed}&nologo=true`;
+    }
+
     async function generateRealAiImage(promptText, styleName, ratio) {
-      const apiKey = "";
+      const apiKey = getStoredApiKey();
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
       const fullPrompt = `${promptText}. Style: ${styleName}. High quality, detailed, clear subject.`;
 
@@ -509,236 +561,64 @@
         }
       };
 
-      const response = await fetchWithBackoff(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json();
-      const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-      if (!part?.inlineData?.data) {
-        throw new Error('No image returned by AI.');
+      try {
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+        if (part?.inlineData?.data) {
+          const mime = part.inlineData.mimeType || 'image/png';
+          return {
+            dataUrl: `data:${mime};base64,${part.inlineData.data}`,
+            mime
+          };
+        }
+      } catch (err) {
+        // Fall through to free public AI image endpoint when hosted on GitHub without a Gemini key
       }
 
-      const mime = part.inlineData.mimeType || 'image/png';
+      const fallbackUrl = buildPollinationsFallbackUrl(promptText, styleName, ratio);
+      await new Promise((resolve, reject) => {
+        const probe = new Image();
+        probe.onload = () => resolve();
+        probe.onerror = () => reject(new Error('Fallback image failed to load'));
+        probe.src = fallbackUrl;
+      });
+
       return {
-        dataUrl: `data:${mime};base64,${part.inlineData.data}`,
-        mime
+        dataUrl: fallbackUrl,
+        mime: 'image/jpeg'
       };
     }
 
     // =========================================================================
     // 3. CHAT THREAD LOGIC
     // =========================================================================
-    function appendMessageToThread(role, text, imageDataUrl = '') {
-      const box = document.getElementById('chatThreadBox');
-      if (!box) return;
-
-      const isUser = role === 'You';
-      const wrapper = document.createElement('div');
-      wrapper.className = isUser
-        ? 'p-4 rounded-2xl bg-emerald-950/50 border border-emerald-500/30 text-white ml-6 sm:ml-14'
-        : 'p-4 rounded-2xl bg-slate-950 border border-slate-800 text-slate-200 mr-6 sm:mr-14';
-
-      const header = document.createElement('span');
-      header.className = `font-bold block mb-1 text-xs ${isUser ? 'text-cyan-300' : 'text-emerald-400'}`;
-      header.textContent = role;
-      wrapper.appendChild(header);
-
-      if (text) {
-        const body = document.createElement('p');
-        body.className = 'text-xs sm:text-sm whitespace-pre-line leading-relaxed';
-        body.textContent = text;
-        wrapper.appendChild(body);
-      }
-
-      if (imageDataUrl) {
-        const img = document.createElement('img');
-        img.src = imageDataUrl;
-        img.alt = text || 'Generated AI image';
-        img.className = 'mt-3 rounded-xl max-h-72 w-auto border border-slate-800';
-        wrapper.appendChild(img);
-      }
-
-      box.appendChild(wrapper);
-      box.scrollTop = box.scrollHeight;
-      return wrapper;
-    }
-
-    async function handleChatSubmit(event) {
-      event.preventDefault();
-      const input = document.getElementById('chatPromptInput');
-      const sendBtn = document.getElementById('chatSendBtn');
-      const rawText = (input?.value || '').trim();
-      if (!rawText) return;
-
-      appendMessageToThread('You', rawText);
-      input.value = '';
-      if (sendBtn) sendBtn.disabled = true;
-
-      const thinkingBubble = appendMessageToThread('NovaMind AI', 'Thinking...');
-
-      try {
-        if (rawText.toLowerCase().startsWith('/image ')) {
-          const imgPrompt = rawText.slice(7).trim();
-          const generated = await generateRealAiImage(imgPrompt, 'Photorealistic', '1:1');
-          if (thinkingBubble) thinkingBubble.remove();
-          appendMessageToThread('NovaMind AI', `Here is your image for: "${imgPrompt}"`, generated.dataUrl);
-        } else {
-          const replyText = await generateRealAiReply(rawText);
-          if (thinkingBubble) thinkingBubble.remove();
-          appendMessageToThread('NovaMind AI', replyText);
-        }
+// ... existing code ... -->
       } catch (err) {
         if (thinkingBubble) thinkingBubble.remove();
-        appendMessageToThread('NovaMind AI', 'Sorry, the AI service could not complete that request right now. Please try again.');
+        const hasKey = Boolean(getStoredApiKey());
+        const helpMsg = hasKey
+          ? 'Could not reach Gemini AI with your saved key. Check that your API key in Settings is valid and try again.'
+          : 'You are viewing this outside Preview without a Gemini API key. Open Settings, paste a free Google AI Studio API key, and click Save Key to enable AI Chat on GitHub!';
+        appendMessageToThread('NovaMind AI', helpMsg);
       } finally {
         if (sendBtn) sendBtn.disabled = false;
       }
     }
-
-    function startNewChatThread() {
-      const box = document.getElementById('chatThreadBox');
-      if (!box) return;
-      box.innerHTML = `
-        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200">
-          <span class="font-bold text-emerald-400 block mb-1">NovaMind AI</span>
-          New chat started! Ask any question or switch to <strong>Create Image</strong> to generate real AI pictures.
-        </div>
-      `;
-      showToast('Started a fresh chat.');
-    }
-
-    // =========================================================================
-    // 4. CREATE IMAGE LOGIC (REAL AI PICTURE GENERATOR)
-    // =========================================================================
-    function updatePreviewFrameRatio() {
-      const ratio = document.getElementById('imgRatioField')?.value || '1:1';
-      const box = document.getElementById('createdImageContainer');
-      if (!box) return;
-      box.classList.remove('aspect-square', 'aspect-video', 'aspect-[9/16]', 'max-w-md', 'max-w-xl', 'max-w-[260px]');
-      if (ratio === '16:9') {
-        box.classList.add('aspect-video', 'max-w-xl');
-      } else if (ratio === '9:16') {
-        box.classList.add('aspect-[9/16]', 'max-w-[260px]');
-      } else {
-        box.classList.add('aspect-square', 'max-w-md');
-      }
-    }
-
-    async function handleImageCreateSubmit(event) {
-      event.preventDefault();
-      const promptInput = document.getElementById('imgPromptField');
-      const styleSelect = document.getElementById('imgStyleField');
-      const ratioSelect = document.getElementById('imgRatioField');
-      const statusEl = document.getElementById('createImgStatus');
-      const badgeEl = document.getElementById('imageEngineBadge');
-      const loaderEl = document.getElementById('imageLoadingOverlay');
-      const btn = document.getElementById('createImgBtn');
-
-      const promptText = (promptInput?.value || '').trim();
-      if (!promptText) {
-        if (statusEl) statusEl.textContent = 'Please type what you want to create first.';
-        return;
-      }
-
-      const styleName = styleSelect?.value || 'Photorealistic';
-      const ratio = ratioSelect?.value || '1:1';
-
-      updatePreviewFrameRatio();
-      if (btn) btn.disabled = true;
-      if (badgeEl) badgeEl.textContent = 'Creating...';
-      if (statusEl) statusEl.textContent = 'Asking AI to create your picture...';
-      if (loaderEl) loaderEl.classList.remove('hidden');
-
-      try {
-        const result = await generateRealAiImage(promptText, styleName, ratio);
-        latestImageDataUrl = result.dataUrl;
-        latestImageMime = result.mime;
-        latestImagePrompt = promptText;
-
-        const imgEl = document.getElementById('createdImagePreview');
-        const placeholderEl = document.getElementById('createdImagePlaceholder');
-        const captionEl = document.getElementById('createdImageCaption');
-        const dlBtn = document.getElementById('downloadCreatedImageBtn');
-        const chatBtn = document.getElementById('sendToChatBtn');
-
-        if (imgEl) {
-          imgEl.src = result.dataUrl;
-          imgEl.alt = promptText;
-          imgEl.classList.remove('hidden');
-        }
-        if (placeholderEl) placeholderEl.classList.add('hidden');
-        if (captionEl) captionEl.textContent = `${styleName} (${ratio}): "${promptText}"`;
-        if (dlBtn) dlBtn.disabled = false;
-        if (chatBtn) chatBtn.disabled = false;
-        if (badgeEl) badgeEl.textContent = 'Image Ready';
-        if (statusEl) statusEl.textContent = 'Done! Your AI picture is ready.';
-        showToast('AI picture created!');
-      } catch (err) {
-        if (badgeEl) badgeEl.textContent = 'Real AI Ready';
-        if (statusEl) statusEl.textContent = 'Could not generate that image right now. Please try again.';
-        showToast('Image generation failed. Try again.');
-      } finally {
-        if (loaderEl) loaderEl.classList.add('hidden');
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    function clearImageFields() {
-      const promptInput = document.getElementById('imgPromptField');
-      const statusEl = document.getElementById('createImgStatus');
-      if (promptInput) {
-        promptInput.value = '';
-        promptInput.focus();
-      }
-      if (statusEl) statusEl.textContent = '';
-    }
-
-    function sendGeneratedImageToChat() {
-      if (!latestImageDataUrl) return;
-      appendMessageToThread('NovaMind AI', `Created image for: "${latestImagePrompt}"`, latestImageDataUrl);
-      switchWorkspaceView('chat');
-      showToast('Posted image to Chat!');
-    }
-
-    function downloadCreatedImage() {
-      if (!latestImageDataUrl) return;
-      try {
-        const ext = latestImageMime.includes('jpeg') || latestImageMime.includes('jpg') ? 'jpg' : 'png';
-        const link = document.createElement('a');
-        link.href = latestImageDataUrl;
-        link.download = `novamind-ai-image.${ext}`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showToast('Downloading image...');
-      } catch (err) {
-        showToast('Right-click or long-press the image to save.');
-      }
-    }
-
-    // =========================================================================
-    // 5. CONTACT & SETTINGS
-    // =========================================================================
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const name = (document.getElementById('contactNameField')?.value || '').trim();
-      const status = document.getElementById('contactStatusMsg');
-      if (!name) return;
-      if (status) status.textContent = `Thanks, ${name}! Your message has been sent.`;
-      event.target.reset();
-      showToast('Message sent!');
-    }
-
-    function togglePageTheme() {
-      document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      showToast(isLight ? 'Bright white background enabled.' : 'Dark background enabled.');
-    }
-
+// ... existing code ... -->
     window.addEventListener('DOMContentLoaded', () => {
       updatePreviewFrameRatio();
+      const savedKey = getStoredApiKey();
+      const keyInput = document.getElementById('geminiApiKeyInput');
+      const keyStatus = document.getElementById('apiKeyStatusText');
+      if (savedKey && keyInput) {
+        keyInput.value = savedKey;
+        if (keyStatus) keyStatus.textContent = 'Saved Gemini API key loaded.';
+      }
     });
   </script>
 </body>
